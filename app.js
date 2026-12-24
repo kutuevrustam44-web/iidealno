@@ -23,9 +23,9 @@ function progress(){
 function sidebar(){
  $('side').innerHTML=`<button class="logo" onclick="openM(0)" aria-label="ИИдеально"><img src="brand.svg" alt="" width="34"><span><span>ИИ</span>деально</span></button>
  <div class="sideTitle">Модули курса</div>${modules.map((x,i)=>`<button class="nav ${mode==='module'&&i===m?'sel':''}" onclick="openM(${i})">${icon(micons[i])}${x}</button>`).join('')}
- <div class="div"></div><div class="sideTitle">Инструменты</div>${[...(isAdmin?[['materials','shield','Администрирование']]:[]),['lab','square-terminal','Песочница'],['book','bookmark','Закладки'],['stats','chart-pie','Мой профиль']].map(([k,ic,t])=>`<button class="nav ${mode===k?'sel':''}" onclick="page('${k}')">${icon(ic)}${t}</button>`).join('')}
+ <div class="div"></div><div class="sideTitle">Инструменты</div>${[['community','trophy','Арена соревнований'],...(isAdmin?[['materials','shield','Администрирование']]:[]),['lab','square-terminal','Песочница'],['book','bookmark','Закладки'],['stats','chart-pie','Мой профиль']].map(([k,ic,t])=>`<button class="nav ${mode===k?'sel':''}" onclick="page('${k}')">${icon(ic)}${t}</button>`).join('')}
  <div class="bottom" id="progress">${progress()}</div>`;
- $('head').innerHTML=`<div class="crumb">${ib('panel-left','Меню','toggleSide()')}<span class="optional subtle">Тренажёр</span><span class="optional sep">/</span><span>${mode==='module'?'Модуль '+pad(m+1):({materials:'Администрирование',stats:'Профиль',lab:'Песочница',book:'Закладки'})[mode]}</span></div><button class="search" onclick="search()">${icon('search')}<span>Поиск</span><kbd>Ctrl K</kbd></button><button id="engine" class="engine" onclick="help()"></button>${ib('circle-help','Как пользоваться','help()')}${profileControl()}`;
+ $('head').innerHTML=`<div class="crumb">${ib('panel-left','Меню','toggleSide()')}<span class="optional subtle">Тренажёр</span><span class="optional sep">/</span><span>${mode==='module'?'Модуль '+pad(m+1):({community:'Арена',materials:'Администрирование',stats:'Профиль',lab:'Песочница',book:'Закладки'})[mode]}</span></div><button class="search" onclick="search()">${icon('search')}<span>Поиск</span><kbd>Ctrl K</kbd></button><button id="engine" class="engine" onclick="help()"></button>${ib('circle-help','Как пользоваться','help()')}${profileControl()}`;
  statusUI()
 }
 function help(){
@@ -51,8 +51,9 @@ function hero(){
 function render(){
  editors={};sidebar();
  const menu=`<nav class="tabs">${tabs.map((t,i)=>`<button class="${i===tab?'sel':''}" onclick="openM(m,${i})">${icon(['book-open','code-xml','trophy'][i])}${t}</button>`).join('')}${isAdmin?`<button class="quickAdd" onclick="createMaterial(${[2,0,1][tab]})" title="Добавить в модуль" aria-label="Добавить в модуль">${icon('plus')}<span>Добавить</span></button>`:''}</nav>`
- $('main').innerHTML=mode==='module'?((tab===0||detail<0?hero():'')+menu+`<div id="bodyMain">${tab===0?theory():tab===1?(detail<0?practiceList():practice(detail)):(detail<0?contestList():contest(detail))}</div>`):mode==='materials'?manager():mode==='lab'?lab():mode==='stats'?statistics():bookmarks();
- if(mode==='stats'&&me)historyView();
+ $('main').innerHTML=mode==='module'?((tab===0||detail<0?hero():'')+menu+`<div id="bodyMain">${tab===0?theory():tab===1?(detail<0?practiceList():practice(detail)):(detail<0?contestList():contest(detail))}</div>`):mode==='community'?communityView():mode==='materials'?manager():mode==='lab'?lab():mode==='stats'?statistics():bookmarks();
+ if(mode==='stats'&&me){historyView();profileAwards()}
+ if(mode==='community')communityLoad();
  if($('demo'))demo(0);if($('slider'))displayTool(st.lesson[m]??ls(m)[0]);
  if($('cvThumb'))drawImages();if($('shapeThumb'))shapePreview(competitions[detail]);
  for(let [k,obj] of Object.entries(editors))setupEditor(k,obj);
@@ -111,7 +112,7 @@ function contestList(){
 }
 function contest(i){
  const c=competitions[i],k='c'+i;
- return `<div class="practice"><div class="titlemeta"><button class="ghost" onclick="detail=-1;navigate()">${icon('arrow-left')}Соревнования</button>${level(c.level)}${bookBtn(k)}</div>
+ return `<div class="practice"><div class="titlemeta"><button class="ghost" onclick="detail=-1;navigate()">${icon('arrow-left')}Соревнования</button>${level(c.level)}${bookBtn(k)}${button('trophy','Таблица лидеров','boardFor('+i+')','sm')}</div>
  <div class="contestgrid"><div class="flow"><h2>${esc(c.title)}</h2><p>${esc(c.desc)}</p><h3>Данные</h3><p>${esc(c.fields)}</p>
  <div class="buttons">${Object.keys(c.files).map(n=>button('download',n,`download('${n}',competitions[${i}].files['${n}'])`,'sm')).join('')}</div>
  ${c.uid==='shapes-post-v1'?'<div class="row wrap" id="shapeThumb"></div>':c.uid==='system-5'?`<div class="row wrap" id="cvThumb"></div>${button('file-code-2','Генератор PNG и CSV', "download('generate_cv.py',cvScript)")}<p class="subtle">Для скрипта требуется Pillow. В браузере данные уже готовы.</p>`:`<div class="demo scroll"><table>${c.preview.map((r,j)=>'<tr>'+r.map(v=>j?'<td>'+esc(v)+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')}</table></div>`}
@@ -192,7 +193,7 @@ function statistics(){
  <h3>Модули</h3><div class="list">${modules.map((t,i)=>`<button class="item" onclick="openM(${i})">${icon(micons[i])}<div class="grow">${t}<small>Уроки · ${ls(i).filter(j=>st.read[j]).length}/${ls(i).length} &nbsp; Задачи · ${ts(i).filter(j=>st.solved[j]).length}/${ts(i).length}</small></div>${icon('chevron-right')}</button>`).join('')}</div>
  <h3>Соревнования</h3><div class="list">${competitions.map((c,i)=>`<button class="item" onclick="openContest(${i})">${icon('trophy')}<div class="grow">${esc(c.title)}<small>${c.kind} ${lower(c)?'≤':'≥'} ${fmt(c.goal)}</small></div><strong class="${win(i)?'lime':''}">${fmt(st.scores[i])}</strong>${icon('chevron-right')}</button>`).join('')}</div>
  <h3>Решённые задачи</h3><div class="list">${tasks.map((t,i)=>st.solved[i]?taskItem(i):'').join('')||'<div class="panel subtle">Пока нет решённых задач.</div>'}</div>
- ${me?'<h3>История отправок</h3><div class="panel" id="myHistory"></div>':''}
+ ${me?'<h3>Мои достижения</h3><div id="profileAwards" class="flow"></div><h3>История отправок</h3><div class="panel" id="myHistory"></div>':''}
  <p class="subtle">Черновики и закладки сохраняются на этом устройстве. Сервер проверяет прогнозы в соревнованиях. Прогресс практики основан на браузерных тестах.</p></div>`
 }
 function editor(k,code,name){

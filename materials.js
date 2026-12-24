@@ -225,7 +225,7 @@ function manager(){
  <div class="inbox">
  <button class="drop" onclick="$('packs').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');importPacks(event.dataTransfer.files)">${icon('cloud-upload')}<strong>Загрузить пакеты</strong><small>Выбери один или несколько JSON-файлов</small></button>
  <input type="file" id="packs" accept=".json,application/json" multiple hidden onchange="importPacks(this.files);this.value=''">
- <div class="panel flow"><h3>Создать вручную</h3><div class="buttons">${button('code-xml','Задача','createMaterial(0)','sm')}${button('plus','Создать соревнование','createMaterial(1)','sm')}${button('plus','Добавить теорию','createMaterial(2)','sm')}</div><small>Для задач можно использовать свои CSV с входными данными и правильными ответами.</small></div></div>
+ <div class="panel flow"><h3>Создать вручную</h3><div class="buttons">${button('code-xml','Задача','createMaterial(0)','sm')}${button('plus','Создать соревнование','createMaterial(1)','sm')}${button('plus','Добавить теорию','createMaterial(2)','sm')}${button('trophy','Выдать достижение','awardDialog()','sm')}</div><small>Для задач можно использовать свои CSV с входными данными и правильными ответами.</small></div></div>
  <div id="importStatus" role="status">${importNotice}</div>
  <div class="panel packtools"><div class="grow"><h4>Нужны новые задания от ChatGPT?</h4><small>Скопируй запрос и допиши тему, уровень и количество задач.</small></div>
  <div class="buttons">${button('copy','Запрос для ChatGPT','promptCopy()','sm')}${button('download','Шаблон JSON','examplePack()','sm')}</div></div>
