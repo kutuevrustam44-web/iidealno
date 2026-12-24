@@ -48,7 +48,6 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
 
 create policy "profiles read own" on public.profiles for select to authenticated using (id=auth.uid() or public.is_admin());
-create policy "profiles update own safe fields" on public.profiles for update to authenticated using (id=auth.uid()) with check (id=auth.uid() and role='user');
 create policy "theory public read" on public.theory for select using (true);
 create policy "theory admin insert" on public.theory for insert to authenticated with check (public.is_admin() and created_by=auth.uid());
 create policy "theory admin update" on public.theory for update to authenticated using (public.is_admin()) with check (public.is_admin());
@@ -60,4 +59,4 @@ create policy "contests admin delete" on public.contests for delete to authentic
 create policy "submissions own read" on public.submissions for select to authenticated using (user_id=auth.uid() or public.is_admin());
 create policy "submissions own insert" on public.submissions for insert to authenticated with check (user_id=auth.uid());
 -- Admin assignment: after registering with your account, run the UPDATE below manually.
--- update public.profiles set role='admin' where email='YOUR_ADMIN_EMAIL';
+update public.profiles set role='admin' where email='rksoccer@yandex.ru';
