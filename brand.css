@@ -1,0 +1,40 @@
+:root{--green:#68ead6;--gdim:#183632;--side:#11151b;--border:#2a3039;--bg:#0e1116;--panel:#161b22;--soft:#1d242e}
+::selection,.CodeMirror div.CodeMirror-selected,.CodeMirror-focused div.CodeMirror-selected{background:#25515b}
+#side .logo{letter-spacing:-.9px;font-weight:760}
+.logo img,.authIntro img{display:block;flex-shrink:0}
+.nav.sel,.step.sel,.compose input::file-selector-button{background:var(--gdim)}
+.step.sel .num,.primary,.myAvatar{background:var(--green);border-color:transparent;color:#0c2426}
+.primary:hover:not(:disabled),.myAvatar:hover{background:#99faec}
+.hero{background:linear-gradient(112deg,#152329,#142533 50%,#182c4c);border-color:#264354}
+.hero .meta{color:#c3d6e0}
+.tip{color:#c1dfdf;background:#122529;border-color:#264044}
+.myAvatar{border-radius:50%;width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;font-weight:720}
+#head .primary{padding:9px 14px}
+.dot.idle{background:#919ba9;box-shadow:none}
+.authIntro{margin:20px auto;background:linear-gradient(115deg,#182f32,#1e2c47);border-radius:12px;padding:20px;gap:15px}
+.authIntro strong{font-size:21px;letter-spacing:-.6px}
+.authIntro small,.panel h3+small{display:block;margin-top:3px}
+.authIntro small{color:#bfced9}
+dialog:has(#authForm){width:430px;background:#151a21;border:1px solid #344250;padding:26px}
+#authForm{margin-top:16px;gap:14px}
+#authForm input{margin:2px 0;padding:13px;font-size:15px}
+#authForm button{padding:13px;font-size:14px}
+#authMsg:empty{display:none}
+#authMsg{font-size:13px;line-height:1.55}
+dialog .authLinks{margin:14px 0 0;gap:3px}
+.authLinks .ghost{font-size:13px;color:var(--green);padding:8px 4px}
+.panel h3{overflow-wrap:anywhere}
+.panel>.row{min-width:0}
+.panel>.row>div{min-width:0}
+#myHistory{overflow:auto}
+#myHistory table td{white-space:normal;min-width:90px}
+#myHistory table td:nth-child(2){min-width:160px}
+button:focus-visible,summary:focus-visible{outline:2px solid #87e9e9;outline-offset:2px}
+@media(max-width:1140px){#head{gap:10px}}
+@media(max-width:600px){#head .primary{padding:8px 10px}#head .primary svg{display:none}#head{gap:6px}.nav{font-size:13px}.authLinks .ghost{font-size:12px}}
+@media(max-width:390px){#head>.ib{display:none}dialog:has(#authForm){padding:18px}}
+.ib.on svg{fill:#63e7dd33}
+p code,.tip code{background:#1b3337;color:#89f4dd}
+.tag{background:#193433}
+#shapeThumb>div{flex:1}
+#shapeThumb canvas{width:100%;height:auto;max-width:102px;image-rendering:pixelated}

@@ -1,6 +1,0 @@
-config.js
-.env
-.env.*
-!.env.example
-.DS_Store
-node_modules/
